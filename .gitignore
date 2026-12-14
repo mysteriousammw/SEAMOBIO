@@ -1,0 +1,14 @@
+# secrets and local settings
+.env
+*.env
+!env.example
+# runtime data: uploads, results, the signing key
+seamobio-data/
+docker/seamobio-data/
+*.key
+# python and test leftovers
+__pycache__/
+*.pyc
+design/build/
+validation-run/
+seamobio-validation-run/

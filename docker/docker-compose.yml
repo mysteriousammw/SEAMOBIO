@@ -1,0 +1,32 @@
+# Start:  in this docker/ folder, copy env.example to a file named .env and edit it (at least the password),
+#         then run   docker compose up -d --build
+# Open:   http://localhost:8000   (other computers: http://<this-computer-name>:8000)
+services:
+  seamobio:
+    build:
+      context: ..                       # the repository root, so the Dockerfile can reach app/
+      dockerfile: docker/Dockerfile
+    image: seamobio:0.1
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    environment:
+      SEAMOBIO_PASSWORD: ${SEAMOBIO_PASSWORD:?set SEAMOBIO_PASSWORD in the .env file}
+      SEAMOBIO_MAX_UPLOAD_MB: ${SEAMOBIO_MAX_UPLOAD_MB:-2000}
+      SEAMOBIO_THREADS: ${SEAMOBIO_THREADS:-2}
+      SEAMOBIO_JOB_MINUTES: ${SEAMOBIO_JOB_MINUTES:-1440}
+      SEAMOBIO_BASE_URL: ${SEAMOBIO_BASE_URL:-http://localhost:8000}
+      SEAMOBIO_SMTP_HOST: ${SEAMOBIO_SMTP_HOST:-}
+      SEAMOBIO_SMTP_PORT: ${SEAMOBIO_SMTP_PORT:-587}
+      SEAMOBIO_SMTP_USER: ${SEAMOBIO_SMTP_USER:-}
+      SEAMOBIO_SMTP_PASSWORD: ${SEAMOBIO_SMTP_PASSWORD:-}
+      SEAMOBIO_SMTP_FROM: ${SEAMOBIO_SMTP_FROM:-}
+      SEAMOBIO_SMTP_MODE: ${SEAMOBIO_SMTP_MODE:-starttls}
+    volumes:
+      - ./seamobio-data:/data          # all uploads and results; copy this folder to back up
+    mem_limit: ${SEAMOBIO_MEMORY:-4g}   # keeps the rest of the computer usable
+    cpus: ${SEAMOBIO_CPUS:-2}
+    pids_limit: 512
+    read_only: true
+    tmpfs: ["/tmp:size=1g"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
