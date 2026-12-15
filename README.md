@@ -4,6 +4,8 @@
 
 Prototype 0.1, December 2026. First target: use inside one lab, behind one shared lab password. It is not built for the open internet yet (see "Not done yet").
 
+**Sitting at a lab computer with no server administrator?** Follow [`LAB-COMPUTER-GUIDE.md`](LAB-COMPUTER-GUIDE.md) (Linux or Windows, every command spelled out). The longer guide below is written for a server you reach over SSH.
+
 ## What it can analyse
 
 | Analysis | Tool and version | Input |
@@ -28,6 +30,7 @@ Every results page lists the exact tool versions, commands and input checksums t
 | `validation/` | Scripts that compare the tools with published papers and with NCBI/UGENE (see `docs/seamobio-validation-log.md`). Most were written for the earlier tool versions listed in that log (IQ-TREE 2.0.7); `seamobio-run-validation-iq3.sh` is the IQ-TREE 3 version. `seamobio-colab-validation.py` is text to paste into Google Colab cells (it contains Colab `!` commands), not a plain Python file |
 | `docs/` | `seamobio-lab-setup.md` (longer setup guide and FAQ), `seamobio-validation-log.md` (what was checked and the results), engine notes, blueprint, analysis catalogue |
 | `design/` | The calm-minimalism style sheet and canvas build script for the design mock-ups |
+| `LAB-COMPUTER-GUIDE.md` | Beginner's step-by-step for a lab computer used as the server (Linux, and Windows through WSL 2) |
 | `start.sh`, `stop.sh` | Start and stop the program without Docker |
 
 ---

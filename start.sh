@@ -12,6 +12,9 @@ export SEAMOBIO_DATA="${SEAMOBIO_DATA:-$PWD/seamobio-data}"   # uploads and resu
 export SEAMOBIO_HOST="${SEAMOBIO_HOST:-0.0.0.0}"                # 0.0.0.0 = reachable from other computers
 export SEAMOBIO_PORT="${SEAMOBIO_PORT:-8000}"
 ENVNAME="${SEAMOBIO_ENV:-seamobio}"
+# When started at boot (cron) the shell has not read ~/.bashrc, so look in the usual places.
+if ! command -v micromamba >/dev/null 2>&1; then export PATH="$HOME/.local/bin:$HOME/bin:$HOME/micromamba/bin:$PATH"; fi
+if [ -z "${MAMBA_ROOT_PREFIX:-}" ] && [ -d "$HOME/micromamba" ]; then export MAMBA_ROOT_PREFIX="$HOME/micromamba"; fi
 if ! command -v micromamba >/dev/null 2>&1; then
   echo "micromamba is not installed or not on PATH. See README, step 'Install the tools'." >&2; exit 1
 fi
